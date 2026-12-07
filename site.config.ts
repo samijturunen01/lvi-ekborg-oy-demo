@@ -132,7 +132,7 @@ export const site = {
   seo: {
     titleTemplate: '%s | LVI-Ekborg Oy',
     ogImage: 'og.jpg',
-    ogImageAlt: 'LVI-Ekborg Oy:n logo – kuusiomutteri punaisella, sinisellä ja harmaalla – ja teksti LVI-työt ja kodin remontit Pohjois-Karjalassa',
+    ogImageAlt: 'LVI-Ekborg Oy:n logo ja teksti LVI-työt ja remontit sekä kuva lämmitys- ja putkiasennuksista teknisessä tilassa',
   },
   forms: {
     captchaAction: 'contact',
