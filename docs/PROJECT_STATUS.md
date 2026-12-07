@@ -57,7 +57,7 @@ Concept **"Kuuma ja kylmä linja"** (hot and cold line): the hex nut of the logo
 
 ## Current phase
 
-Phase 13–14 – deployment and handover.
+Phase 14 – handed over (demo live). Open: Facebook research and customer confirmations.
 
 ## Completed
 
@@ -96,7 +96,7 @@ Company logo and photo: covered by the owner's authorisation (Prompt §8). Stock
 
 ## Deployment status
 
-See the handover at the end of the session (updated after the deploy run).
+Deployed 7.12.2026: repository https://github.com/samijturunen01/lvi-ekborg-oy-demo (public), Pages source GitHub Actions, `DEPLOY_ENABLED=true`. Deploy and CI workflows green. Live https://samijturunen01.github.io/lvi-ekborg-oy-demo/ – home and subpages HTTP 200, unknown URL HTTP 404; `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop`: 73 passed.
 
 ## Next recommended action
 
