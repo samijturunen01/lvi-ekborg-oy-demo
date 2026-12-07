@@ -12,8 +12,28 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * LVI-Ekborg design system – concept "Kuuma ja kylmä linja" (docs/PROJECT_STATUS.md → Brand kit).
+ * Every colour comes from the logo (measured with npm run brand:colors from the 200 × 80 logo):
+ * navy #0A0278, red #FF0000 and grey #979797 – the hot (red) and cold (blue) water lines of LVI.
+ * Neutrals are tinted toward the logo navy. Derived text-safe variants are marked "derived".
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  --color-navy: #0a0278; /* logo */
+  --color-navy-deep: #07024e; /* derived: dark sections */
+  --color-navy-soft: #3a33a0; /* derived: hover on navy */
+  --color-red: #ff0000; /* logo: graphics, large type */
+  --color-red-ink: #d10000; /* derived: buttons and small red text (5.7:1 on white) */
+  --color-grey: #979797; /* logo: the top face – lines and decoration only */
+  --color-steel: #57566e; /* derived from grey + navy: muted text (6.3:1 on paper) */
+  --color-ink: #0d0b33; /* body text, navy-black */
+  --color-paper: #f4f4f9; /* page background */
+  --color-mist: #e8e8f1; /* surfaces */
+  --color-line: #d6d6e3; /* dividers */
+  --color-sky: #c9c8f2; /* derived: light navy text on dark */
+
+  --font-display: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -27,8 +47,35 @@
 
   /* Visible keyboard focus everywhere; restyle per design but never remove. */
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid var(--color-red-ink);
     outline-offset: 3px;
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-width: 320px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: #fff;
   }
 
   /* Programmatic focus targets (route changes, skip link, in-page sections). */
@@ -87,6 +134,283 @@
   }
 }
 
+@layer components {
+/* ------------------------------------------------------------------ layout & type */
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .wrap {
+    padding-inline: 3rem;
+  }
+}
+.nowrap {
+  white-space: nowrap;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lead {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+}
+.link {
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.link:hover {
+  color: var(--color-red-ink);
+}
+.link-dark {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.prose-ek p + p {
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------------ buttons
+   The chamfered end echoes the hexagon's 30° edges (the logo mark). */
+.btn {
+  --cut: 0.7rem;
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.6rem 0.75rem 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn-red {
+  background: var(--color-red-ink);
+  color: #fff;
+}
+.btn-red:hover {
+  background: #a80000;
+}
+.btn-navy {
+  background: var(--color-navy);
+  color: #fff;
+}
+.btn-navy:hover {
+  background: var(--color-navy-soft);
+}
+.btn-outline,
+.btn-ghost-dark {
+  clip-path: none;
+  padding-inline: 1.4rem;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--color-navy);
+  box-shadow: inset 0 0 0 2px var(--color-navy);
+}
+.btn-outline:hover {
+  background: var(--color-mist);
+}
+.btn-ghost-dark {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+.btn-ghost-dark:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.btn:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ motif: hex & lines */
+.hex-clip {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+/* The hot and cold line: two parallel strokes (red over navy). */
+.pipe-rule {
+  position: relative;
+  height: 10px;
+}
+.pipe-rule::before,
+.pipe-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pipe-rule::before {
+  top: 0;
+  background: var(--color-red);
+}
+.pipe-rule::after {
+  bottom: 0;
+  background: var(--color-navy);
+  transition-delay: 0.12s;
+}
+.pipe-rule.on-dark::after {
+  background: var(--color-sky);
+}
+
+/* Scroll reveals – nothing moves up or down: lines draw from the left, photos settle in their
+   frame. Text is never hidden. Without JavaScript everything is in its final state. */
+html.js [data-reveal]:not([data-shown]) .pipe-rule::before,
+html.js [data-reveal]:not([data-shown]) .pipe-rule::after,
+html.js .pipe-rule[data-reveal]:not([data-shown])::before,
+html.js .pipe-rule[data-reveal]:not([data-shown])::after {
+  transform: scaleX(0);
+}
+.settle img {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .settle[data-reveal]:not([data-shown]) img {
+  transform: scale(1.07);
+}
+
+/* Photo frame with one chamfered corner (the hexagon's 30° edge) and a caption plate. */
+.cut-frame {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 2.2rem) 0, 100% 2.2rem, 100% 100%, 0 100%);
+  background: var(--color-mist);
+}
+.photo-note {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.3rem 0.7rem;
+  background: rgb(13 11 51 / 0.82);
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------------------------ hero signature moment
+   The logo's nut, enlarged: its three faces (grey, navy, red) and the round bore. On a fresh home
+   load the bore widens and reveals the authentic work photo, then the face colours trace the
+   frame. Purely decorative: the H1, lead, CTAs and navigation are final from the first paint. */
+.hero-hex {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 0.866 / 1;
+}
+.hero-hex .clip,
+.hero-hex .faces,
+.hero-hex .photo,
+.hero-hex .frame {
+  position: absolute;
+  inset: 0;
+}
+.hero-hex .faces {
+  width: 100%;
+  height: 100%;
+}
+.hero-hex .photo {
+  clip-path: circle(80cqw at 50% 50%);
+}
+.hero-hex .frame path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.intro .hero-hex .photo {
+  animation: bore-open 1s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
+}
+html.intro .hero-hex .frame path {
+  animation: edge-trace 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both;
+}
+@keyframes bore-open {
+  from {
+    clip-path: circle(25.2cqw at 50% 50%);
+  }
+  to {
+    clip-path: circle(80cqw at 50% 50%);
+  }
+}
+@keyframes edge-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Home hero grid: phones put the nut beside the buttons so the H1, CTA and photo all fit the
+   first screen; desktop puts the nut in its own column. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'text text' 'actions visual';
+  column-gap: 1.25rem;
+  row-gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'text visual' 'actions visual';
+    column-gap: 3rem;
+    row-gap: 2rem;
+    align-content: center;
+  }
+}
+
+/* ------------------------------------------------------------------ hex bullet */
+.hex-list > li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.hex-list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.78rem;
+  height: 0.9rem;
+  background: conic-gradient(from -60deg at 50% 50%, var(--color-grey) 0 120deg, var(--color-red) 120deg 240deg, var(--color-navy) 240deg 360deg);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+}
+
 /* Skip link (core/a11y): hidden until focused, then on top of everything. */
 .skip-link {
   position: fixed;
@@ -94,9 +418,10 @@
   top: 0.75rem;
   z-index: 1000;
   padding: 0.75rem 1rem;
-  background: Canvas;
-  color: CanvasText;
-  border: 2px solid CanvasText;
+  background: #fff;
+  color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  font-weight: 700;
   transform: translateY(-200%);
 }
 .skip-link:focus {

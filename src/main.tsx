@@ -1,6 +1,8 @@
 import { startTransition, StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import '@fontsource-variable/montserrat/wght.css'
+import '@fontsource-variable/figtree/wght.css'
 import { App } from './app/App'
 import './styles/index.css'
 

@@ -1,1 +1,62 @@
-{}
+{
+  "lammonjakohuone": {
+    "width": 960,
+    "height": 960,
+    "widths": [
+      360,
+      480,
+      640,
+      800,
+      960
+    ],
+    "fallback": 800
+  },
+  "lattialammitys": {
+    "width": 1600,
+    "height": 892,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kylpyhuone": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "hana": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "vanha-putki": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  }
+}

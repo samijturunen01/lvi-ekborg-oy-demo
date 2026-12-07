@@ -118,27 +118,29 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: 'LVI-Ekborg Oy',
+    businessId: '2816991-6',
+    phone: '040 653 1855',
+    email: 'marko.ekborg@gmail.com',
+    // Only the town: the registered address (Mustanjoentie 4 F) is the entrepreneur's c/o address,
+    // not a customer-facing premises (docs/CONTENT_SOURCES.md).
+    address: { street: '', postalCode: '83500', city: 'Outokumpu', country: 'FI' },
+    areaServed: ['Pohjois-Karjala'],
+    sameAs: ['https://www.facebook.com/putki.asentaja'],
+    schemaType: 'Plumber',
   },
   seo: {
     titleTemplate: '%s | LVI-Ekborg Oy',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'LVI-Ekborg Oy:n logo – kuusiomutteri punaisella, sinisellä ja harmaalla – ja teksti LVI-työt ja kodin remontit Pohjois-Karjalassa',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-07',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +148,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['montserrat-latin-wght-normal', 'figtree-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig
